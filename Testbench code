@@ -1,0 +1,30 @@
+
+module tb;
+    parameter SIZE = 16;
+    reg clk, rst;
+    reg [SIZE-1:0] init_state;
+    wire [SIZE-1:0] state;
+
+    Rule90 #(SIZE) uut (
+        .clk(clk),
+        .rst(rst),
+        .init_state(init_state),
+        .state(state)
+    );
+
+    initial begin
+        clk = 0;
+        forever #5 clk = ~clk;
+    end
+
+    initial begin
+        rst = 1;
+        init_state = 16'b0000000010000000;  // Single '1' in center
+        #10;
+        rst = 0;
+        #300;
+       
+    end
+    
+    
+endmodule

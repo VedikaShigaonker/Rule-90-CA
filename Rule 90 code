@@ -1,0 +1,30 @@
+module Rule90
+ #(parameter SIZE = 16) 
+ (
+    input clk,
+    input rst,
+    input [SIZE-1:0] init_state,
+    output reg [SIZE-1:0] state
+);
+   
+    integer i;
+    reg [SIZE-1:0] next_state;
+
+    always @(posedge clk or posedge rst) begin
+        if (rst)
+            state <= init_state;
+        else
+            state <= next_state;
+    end
+
+    always @(*) begin
+        next_state[0] = state[1]; // left boundary (assume 0 outside) assigning the 1st bit (index 1) of the state signal to the 0th bit (index 0) of next_state
+        for (i = 1; i < SIZE-1; i = i + 1) begin
+            next_state[i] = state[i-1] ^ state[i+1];
+        end
+        next_state[SIZE-1] = state[SIZE-2]; // right boundary (assume 0 outside)assigns the 14th bit of state to the 15th bit of next_state
+    end
+    
+    
+endmodule
+
